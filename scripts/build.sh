@@ -60,8 +60,24 @@ export BRIDGE_APP_VERSION="${VERSION}+asahi"
 export PROTONMAIL_ENV="${PROTONMAIL_ENV:-dev}"
 export BUILD_ENV="${BUILD_ENV:-dev}"
 
+# vcpkg's openssl/grpc builds are memory-heavy. On an 8–16 GB Asahi/Mac VM,
+# unbounded -j often gets the openssl:arm64-linux compile OOM-killed.
+if [[ -z "${VCPKG_MAX_CONCURRENCY:-}" ]]; then
+  mem_kb="$(awk '/MemAvailable:/ {print $2}' /proc/meminfo 2>/dev/null || echo 0)"
+  if [[ "${mem_kb}" -gt 0 && "${mem_kb}" -lt 8000000 ]]; then
+    export VCPKG_MAX_CONCURRENCY=2
+    log "Low RAM detected (${mem_kb} kB available); VCPKG_MAX_CONCURRENCY=2"
+  else
+    export VCPKG_MAX_CONCURRENCY=4
+  fi
+fi
+
 log "Building GUI Bridge ${BRIDGE_APP_VERSION} (this can take a long time; vcpkg pulls grpc/sentry)"
-make -C "${UPSTREAM_DIR}" build
+if ! make -C "${UPSTREAM_DIR}" build; then
+  log "GUI build failed. Dumping openssl/vcpkg error tails if present:"
+  "${ROOT_DIR}/scripts/diagnose-vcpkg-openssl.sh" || true
+  die "make build failed"
+fi
 
 DEPLOY_SRC="${UPSTREAM_DIR}/cmd/Desktop-Bridge/deploy/linux"
 [[ -d "${DEPLOY_SRC}" ]] || die "Expected deploy dir missing: ${DEPLOY_SRC}"
