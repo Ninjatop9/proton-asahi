@@ -13,12 +13,14 @@ This project lives on **Cursor Origin** at
 
 On your Mac (or any machine with a browser):
 
-1. Create an empty **public** repository on GitHub, e.g. `elliott-colamarino/proton-asahi`.
+1. Create an empty **public** repository on GitHub: `Ninjatop9/proton-asahi`
+   (github.com → New repository → name `proton-asahi` → Public → Create; do not add a README if you will push an existing tree).
 2. Authenticate the GitHub CLI: `gh auth login`
-3. Push this code to that public repo (from a clone that has `main`):
+3. Push this code to that public repo:
 
 ```bash
-git remote add github https://github.com/YOUR_USER/proton-asahi.git
+git remote remove github 2>/dev/null || true
+git remote add github https://github.com/Ninjatop9/proton-asahi.git
 git push -u github main
 ```
 
@@ -28,8 +30,12 @@ After `make build && make rpm` (or with the staged tarball):
 
 ```bash
 # in the VM, inside proton-asahi/
+git pull
 gh auth login          # once
-./scripts/publish-github-release.sh
+git remote remove github 2>/dev/null || true
+git remote add github https://github.com/Ninjatop9/proton-asahi.git
+git push -u github main
+GITHUB_REPO=Ninjatop9/proton-asahi make publish-github
 ```
 
 That creates a GitHub Release tagged like `v3.27.2-asahi1` and uploads:
@@ -39,19 +45,18 @@ That creates a GitHub Release tagged like `v3.27.2-asahi1` and uploads:
 
 Anyone can then open:
 
-`https://github.com/YOUR_USER/proton-asahi/releases`
+`https://github.com/Ninjatop9/proton-asahi/releases`
 
 and download the `.rpm` without cloning.
 
 ## Install from the release (Asahi laptop)
 
 ```bash
-curl -fsSL -o protonmail-bridge.rpm \
-  "https://github.com/YOUR_USER/proton-asahi/releases/download/v3.27.2-asahi1/protonmail-bridge-3.27.2-1.*.aarch64.rpm"
-sudo dnf install -y ./protonmail-bridge.rpm
+# Use the exact asset name from the Releases page, for example:
+curl -fsSL -LO \
+  "https://github.com/Ninjatop9/proton-asahi/releases/download/v3.27.2-asahi1/protonmail-bridge-3.27.2-1.fc45.aarch64.rpm"
+sudo dnf install -y ./protonmail-bridge-*.aarch64.rpm
 ```
-
-(Adjust the URL to match the asset name shown on the Releases page.)
 
 ## Optional: Origin visibility for your Cursor team
 
