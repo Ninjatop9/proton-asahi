@@ -4,7 +4,9 @@ set -euo pipefail
 # shellcheck source=common.sh
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/common.sh"
 
-require_cmd patch
+if ! command -v patch >/dev/null 2>&1; then
+  die "Missing required command: patch. Install it with: sudo dnf install -y patch (or re-run make deps-nogui / make deps)"
+fi
 
 [[ -d "${UPSTREAM_DIR}" ]] || die "Upstream missing. Run scripts/fetch-upstream.sh first."
 

@@ -29,6 +29,8 @@ build_common_pkgs=(
   gcc-c++
   make
   git
+  patch
+  file
   pkgconf-pkg-config
   libsecret-devel
   libfido2-devel
