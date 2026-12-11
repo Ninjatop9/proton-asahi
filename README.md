@@ -1,6 +1,6 @@
 # Proton Mail Bridge for Fedora Asahi (aarch64)
 
-Packaging overlay that builds **native ARM64** [Proton Mail Bridge](https://github.com/ProtonMail/proton-bridge) for **Fedora Asahi Remix** on Apple silicon (tested target: 16-inch M1 Pro MacBook Pro).
+Packaging overlay that builds **native ARM64** [Proton Mail Bridge](https://github.com/ProtonMail/proton-bridge) for **Fedora Asahi Remix** on Apple silicon. Develop/test in a **Fedora aarch64 VM on an M-series Mac**, then install the same RPM on the Asahi laptop (see [docs/TESTING.md](docs/TESTING.md)).
 
 Official Linux Bridge packages are **x86_64 only**. Proton documents ARM support for Apple silicon **macOS**, not Linux ARM. A naïve source build on Asahi works until the built-in updater downloads an official Linux update and replaces your binary with x86_64 (`exec format error`). This project:
 
@@ -18,13 +18,23 @@ Pinned upstream: see [`VERSION`](VERSION) / [`UPSTREAM_TAG`](UPSTREAM_TAG) (curr
 - A secret-service keyring (`gnome-keyring` recommended)
 - For GUI builds: Qt 6 development packages (upstream documents Qt **6.8.2**; nearby Fedora Qt 6.x is the practical Asahi path)
 
-## Quick start (GUI)
+## Quick start (Fedora aarch64 VM or Asahi)
+
+Prefer proving the CLI build first inside your aarch64 VM ([docs/TESTING.md](docs/TESTING.md)):
 
 ```bash
 git clone <this-repo> && cd <this-repo>
+uname -m                 # must be aarch64
+make deps-nogui && make build-nogui && make verify
+```
+
+Full GUI + RPM:
+
+```bash
 make deps          # sudo dnf install build + runtime packages
 make build         # fetch upstream, apply patches, build GUI (long first time)
 make rpm           # optional: produce an RPM under dist/
+make verify
 ```
 
 Install the RPM:
