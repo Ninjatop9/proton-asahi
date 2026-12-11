@@ -11,14 +11,18 @@ Official Linux Bridge packages are **x86_64 only**. Proton documents ARM support
 
 Pinned upstream: see [`VERSION`](VERSION) / [`UPSTREAM_TAG`](UPSTREAM_TAG) (currently Bridge **3.27.2**).
 
-## Download the RPM
+## GitHub (public source + RPM downloads)
 
-Cursor Origin hosting for this repo is **private/internal** (not a public binary CDN). To get a normal “click to download `.rpm`” page, publish artifacts to a **public GitHub Release** — see [docs/PUBLISHING.md](docs/PUBLISHING.md).
+Public mirror: [github.com/Ninjatop9/proton-asahi](https://github.com/Ninjatop9/proton-asahi)
 
 ```bash
+gh auth login
+make push-github         # publish this source tree to GitHub
 make rpm                 # on Fedora aarch64 after make build
-make publish-github      # needs: gh auth login + a public github remote
+GITHUB_REPO=Ninjatop9/proton-asahi make publish-github   # attach RPM to a Release
 ```
+
+See [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
 ## Requirements
 

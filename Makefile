@@ -1,5 +1,5 @@
 # Convenience targets for the Fedora Asahi / aarch64 Proton Mail Bridge port.
-.PHONY: deps deps-nogui fetch patch build build-nogui rpm verify publish-github clean help
+.PHONY: deps deps-nogui fetch patch build build-nogui rpm verify push-github publish-github clean help
 
 help:
 	@echo "Targets:"
@@ -11,6 +11,7 @@ help:
 	@echo "  build-nogui  CLI-only aarch64 build + dist tarball"
 	@echo "  rpm          Build RPM from dist tarball"
 	@echo "  verify       Smoke-test staged/installed aarch64 binaries"
+	@echo "  push-github  Push source tree to github.com/Ninjatop9/proton-asahi"
 	@echo "  publish-github  Upload dist RPM/tarball to a GitHub Release (public download)"
 	@echo "  clean        Remove upstream checkout, dist, and rpmbuild trees"
 
@@ -37,6 +38,9 @@ rpm:
 
 verify:
 	./scripts/verify-aarch64.sh
+
+push-github:
+	./scripts/push-to-github.sh
 
 publish-github:
 	./scripts/publish-github-release.sh
