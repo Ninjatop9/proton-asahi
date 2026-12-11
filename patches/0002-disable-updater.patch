@@ -1,105 +1,50 @@
 --- a/internal/updater/updater.go
 +++ b/internal/updater/updater.go
-@@ -15,6 +15,8 @@
- // You should have received a copy of the GNU General Public License
- // along with Proton Mail Bridge.  If not, see <https://www.gnu.org/licenses/>.
+@@ -23,6 +23,7 @@
+ 	"encoding/json"
+ 	"fmt"
+ 	"io"
++	"runtime"
  
-+//go:build !(linux && arm64)
-+
- package updater
+ 	"slices"
  
- import (
-
---- a/internal/updater/updater_linux_arm64.go
-+++ b/internal/updater/updater_linux_arm64.go
-@@ -0,0 +1,87 @@
-+// Copyright (c) 2026 Proton AG
-+//
-+// This file is part of Proton Mail Bridge.
-+//
-+// Proton Mail Bridge is free software: you can redistribute it and/or modify
-+// it under the terms of the GNU General Public License as published by
-+// the Free Software Foundation, either version 3 of the License, or
-+// (at your option) any later version.
-+//
-+// Proton Mail Bridge is distributed in the hope that it will be useful,
-+// but WITHOUT ANY WARRANTY; without even the implied warranty of
-+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-+// GNU General Public License for more details.
-+//
-+// You should have received a copy of the GNU General Public License
-+// along with Proton Mail Bridge. If not, see <https://www.gnu.org/licenses/>.
-+
-+//go:build linux && arm64
-+
-+package updater
-+
-+import (
-+	"context"
-+	"io"
-+
-+	"github.com/Masterminds/semver/v3"
-+	"github.com/ProtonMail/gopenpgp/v2/crypto"
-+	"github.com/ProtonMail/proton-bridge/v3/internal/versioner"
-+	"github.com/pkg/errors"
-+)
-+
-+// Official Linux Bridge releases are x86_64-only. On aarch64 (e.g. Fedora Asahi),
-+// downloading them replaces a working binary with an unusable one (exec format error).
-+// This stub keeps the updater API but never fetches or installs updates.
-+
-+var (
-+	ErrDownloadVerify               = errors.New("failed to download or verify the update")
-+	ErrInstall                      = errors.New("failed to install the update")
-+	ErrUpdateAlreadyInstalled       = errors.New("update is already installed")
-+	ErrVersionFileDownloadOrVerify  = errors.New("failed to download or verify the version file")
-+	ErrReleaseUpdatePackageMissing  = errors.New("release update package is missing")
-+	ErrUpdatesDisabledOnLinuxArm64  = errors.New("automatic updates are disabled on linux/arm64")
-+)
-+
-+type Downloader interface {
-+	DownloadAndVerify(ctx context.Context, kr *crypto.KeyRing, url, sig string) ([]byte, error)
+@@ -42,8 +43,14 @@
+ 	ErrUpdateAlreadyInstalled      = errors.New("update is already installed")
+ 	ErrVersionFileDownloadOrVerify = errors.New("failed to download or verify the version file")
+ 	ErrReleaseUpdatePackageMissing = errors.New("release update package is missing")
++	// Official Linux Bridge releases are x86_64-only; never auto-update on aarch64.
++	ErrUpdatesDisabledOnLinuxArm64 = errors.New("automatic updates are disabled on linux/arm64")
+ )
+ 
++func updatesDisabledOnLinuxArm64() bool {
++	return runtime.GOOS == platform.LINUX && runtime.GOARCH == "arm64"
 +}
 +
-+type Installer interface {
-+	IsAlreadyInstalled(*semver.Version) bool
-+	InstallUpdate(*semver.Version, io.Reader, bool) error
-+}
-+
-+type Updater struct {
-+	versioner *versioner.Versioner
-+	installer Installer
-+	verifier  *crypto.KeyRing
-+	product   string
-+	platform  string
-+	version   uint
-+}
-+
-+func NewUpdater(ver *versioner.Versioner, verifier *crypto.KeyRing, product, platform string) *Updater {
-+	return &Updater{
-+		versioner: ver,
-+		installer: NewInstaller(ver),
-+		verifier:  verifier,
-+		product:   product,
-+		platform:  platform,
-+		version:   1,
+ type Downloader interface {
+ 	DownloadAndVerify(ctx context.Context, kr *crypto.KeyRing, url, sig string) ([]byte, error)
+ }
+@@ -74,6 +81,10 @@
+ }
+ 
+ func (u *Updater) GetVersionInfo(ctx context.Context, downloader Downloader) (VersionInfo, error) {
++	if updatesDisabledOnLinuxArm64() {
++		return VersionInfo{}, ErrUpdatesDisabledOnLinuxArm64
 +	}
-+}
 +
-+func (u *Updater) GetVersionInfo(ctx context.Context, downloader Downloader) (VersionInfo, error) {
-+	return VersionInfo{}, ErrUpdatesDisabledOnLinuxArm64
-+}
-+
-+func (u *Updater) InstallUpdate(ctx context.Context, downloader Downloader, release Release, removeTemporaryFolderDisabled bool) error {
-+	return ErrUpdatesDisabledOnLinuxArm64
-+}
-+
-+func (u *Updater) RemoveOldUpdates() error {
-+	if u.versioner == nil {
-+		return nil
+ 	b, err := downloader.DownloadAndVerify(
+ 		ctx,
+ 		u.verifier,
+@@ -94,6 +105,10 @@
+ }
+ 
+ func (u *Updater) InstallUpdate(ctx context.Context, downloader Downloader, release Release, removeTemporaryFolderDisabled bool) error {
++	if updatesDisabledOnLinuxArm64() {
++		return ErrUpdatesDisabledOnLinuxArm64
 +	}
-+	return u.versioner.RemoveOldVersions()
-+}
++
+ 	if u.installer.IsAlreadyInstalled(release.Version) {
+ 		return ErrUpdateAlreadyInstalled
+ 	}
 
 --- a/cmd/launcher/main.go
 +++ b/cmd/launcher/main.go

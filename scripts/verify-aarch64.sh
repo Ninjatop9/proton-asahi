@@ -53,10 +53,13 @@ if [[ -d "${UPSTREAM_DIR}" ]]; then
   else
     warn "upstream tree present but vcpkg arm64 hunk not found (ok if you only copied dist/)"
   fi
-  if [[ -f "${UPSTREAM_DIR}/internal/updater/updater_linux_arm64.go" ]]; then
-    ok "updater_linux_arm64.go stub present"
+  if grep -q 'updatesDisabledOnLinuxArm64' "${UPSTREAM_DIR}/internal/updater/updater.go" 2>/dev/null; then
+    ok "updater disables downloads on linux/arm64"
   else
-    fail "updater_linux_arm64.go missing — updater disable patch not applied"
+    fail "updater aarch64 disable missing — re-run: FORCE_REPATCH=1 ./scripts/apply-patches.sh"
+  fi
+  if [[ -f "${UPSTREAM_DIR}/internal/updater/updater_linux_arm64.go" ]]; then
+    fail "stale updater_linux_arm64.go present (causes redeclaration); run: git -C upstream clean -fd && FORCE_REPATCH=1 ./scripts/apply-patches.sh"
   fi
   if grep -q 'updates disabled on linux/arm64' "${UPSTREAM_DIR}/cmd/launcher/main.go" 2>/dev/null; then
     ok "launcher skips updates folder on linux/arm64"

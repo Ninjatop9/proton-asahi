@@ -85,7 +85,7 @@ Use `--noninteractive` (or the systemd unit) after you have logged in once via `
 | Patch | Purpose |
 |-------|---------|
 | [`patches/0001-vcpkg-arm64-linux.patch`](patches/0001-vcpkg-arm64-linux.patch) | Teach `bridge-gui/build.sh` to install `sentry-native:arm64-linux` / `grpc:arm64-linux` on aarch64 |
-| [`patches/0002-disable-updater.patch`](patches/0002-disable-updater.patch) | No-op updater on `linux/arm64` + launcher never prefers `~/.local/share/.../updates` |
+| [`patches/0002-disable-updater.patch`](patches/0002-disable-updater.patch) | Runtime no-op for updater downloads/installs on `linux/arm64` + launcher never prefers `~/.local/share/.../updates` |
 
 Official Linux version manifests are under an `x86` path. Without these patches, “success” is temporary.
 

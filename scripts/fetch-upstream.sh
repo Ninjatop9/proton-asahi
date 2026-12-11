@@ -19,4 +19,10 @@ fi
 git -C "${UPSTREAM_DIR}" checkout -f "tags/${UPSTREAM_TAG}" 2>/dev/null \
   || git -C "${UPSTREAM_DIR}" checkout -f "${UPSTREAM_TAG}"
 
+# Drop previous patch artifacts (untracked stub files, marker, build junk).
+# Without this, a leftover updater_linux_arm64.go + clean updater.go causes
+# "redeclared in this block" on the next build.
+git -C "${UPSTREAM_DIR}" clean -fd
+rm -f "${UPSTREAM_DIR}/.asahi-patches-applied"
+
 log "Upstream ready at ${UPSTREAM_DIR} ($(git -C "${UPSTREAM_DIR}" rev-parse --short HEAD))"
