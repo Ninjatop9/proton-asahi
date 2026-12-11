@@ -50,6 +50,13 @@ build_gui_pkgs=(
   qt6-qtwayland-devel
   qt6-qtsvg-devel
   qt6-qttools
+  # vcpkg builds openssl:arm64-linux for grpc/sentry; needs a full Perl + kernel headers.
+  perl
+  perl-FindBin
+  perl-IPC-Cmd
+  perl-core
+  kernel-headers
+  diffutils
 )
 
 case "${MODE}" in
