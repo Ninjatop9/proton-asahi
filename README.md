@@ -11,6 +11,15 @@ Official Linux Bridge packages are **x86_64 only**. Proton documents ARM support
 
 Pinned upstream: see [`VERSION`](VERSION) / [`UPSTREAM_TAG`](UPSTREAM_TAG) (currently Bridge **3.27.2**).
 
+## Download the RPM
+
+Cursor Origin hosting for this repo is **private/internal** (not a public binary CDN). To get a normal “click to download `.rpm`” page, publish artifacts to a **public GitHub Release** — see [docs/PUBLISHING.md](docs/PUBLISHING.md).
+
+```bash
+make rpm                 # on Fedora aarch64 after make build
+make publish-github      # needs: gh auth login + a public github remote
+```
+
 ## Requirements
 
 - Fedora Asahi Remix (or close Fedora aarch64) on Apple silicon
