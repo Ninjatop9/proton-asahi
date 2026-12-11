@@ -50,6 +50,9 @@ build_gui_pkgs=(
   qt6-qtwayland-devel
   qt6-qtsvg-devel
   qt6-qttools
+  qt6-qtwayland
+  libicu
+  libicu-devel
   # vcpkg builds openssl:arm64-linux for grpc/sentry; needs a full Perl + kernel headers.
   perl
   perl-FindBin

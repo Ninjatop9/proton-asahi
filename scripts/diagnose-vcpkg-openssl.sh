@@ -5,7 +5,10 @@ set -euo pipefail
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/common.sh"
 
 BT="${UPSTREAM_DIR}/extern/vcpkg/buildtrees/openssl"
-[[ -d "${BT}" ]] || die "No openssl buildtree at ${BT}. Run a GUI build first."
+if [[ ! -d "${BT}" ]]; then
+  log "No openssl buildtree at ${BT} (often means vcpkg already succeeded and cleaned, or GUI failed later)."
+  exit 0
+fi
 
 log "openssl buildtree: ${BT}"
 ls -la "${BT}" | head -40 || true

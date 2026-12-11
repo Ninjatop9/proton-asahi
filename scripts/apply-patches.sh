@@ -17,6 +17,7 @@ patches_look_applied() {
   grep -q 'updatesDisabledOnLinuxArm64' "${UPSTREAM_DIR}/internal/updater/updater.go" 2>/dev/null \
     && grep -q 'updates disabled on linux/arm64' "${UPSTREAM_DIR}/cmd/launcher/main.go" 2>/dev/null \
     && grep -q 'arm64-linux' "${UPSTREAM_DIR}/internal/frontend/bridge-gui/bridge-gui/build.sh" 2>/dev/null \
+    && grep -q '_BRIDGE_QT_LIB_HINTS' "${UPSTREAM_DIR}/internal/frontend/bridge-gui/bridge-gui/DeployLinux.cmake" 2>/dev/null \
     && [[ ! -f "${UPSTREAM_DIR}/internal/updater/updater_linux_arm64.go" ]]
 }
 

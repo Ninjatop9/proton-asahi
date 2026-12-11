@@ -86,6 +86,7 @@ Use `--noninteractive` (or the systemd unit) after you have logged in once via `
 |-------|---------|
 | [`patches/0001-vcpkg-arm64-linux.patch`](patches/0001-vcpkg-arm64-linux.patch) | Teach `bridge-gui/build.sh` to install `sentry-native:arm64-linux` / `grpc:arm64-linux` on aarch64 |
 | [`patches/0002-disable-updater.patch`](patches/0002-disable-updater.patch) | Runtime no-op for updater downloads/installs on `linux/arm64` + launcher never prefers `~/.local/share/.../updates` |
+| [`patches/0003-deploy-linux-fedora-lib64-icu.patch`](patches/0003-deploy-linux-fedora-lib64-icu.patch) | Fedora/Asahi GUI deploy: search `/usr/lib64`, resolve ICU without hardcoded `.so.73`, optional private Qt libs |
 
 Official Linux version manifests are under an `x86` path. Without these patches, “success” is temporary.
 
