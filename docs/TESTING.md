@@ -60,6 +60,14 @@ make verify
 sudo dnf install -y ./dist/protonmail-bridge-*.aarch64.rpm
 ```
 
+If vcpkg dies on `openssl:arm64-linux` in a few seconds, install Perl + headers and retry:
+
+```bash
+sudo dnf install -y perl perl-FindBin perl-IPC-Cmd perl-core kernel-headers diffutils
+ls upstream/extern/vcpkg/buildtrees/openssl/*err* 2>/dev/null
+make build
+```
+
 Then launch `protonmail-bridge` from the app menu or PATH.
 
 ## Always-on service
