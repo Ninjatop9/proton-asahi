@@ -37,7 +37,7 @@ make build-nogui
 make verify
 ```
 
-Expected: `scripts/verify-aarch64.sh` reports PASS for `proton-bridge` / `bridge` as ARM aarch64, and that updater stubs are present.
+Expected: `scripts/verify-aarch64.sh` reports PASS for `proton-bridge` / `bridge` as ARM aarch64, and that the linux/arm64 updater disable is present.
 
 Interactive login test (needs a keyring):
 
