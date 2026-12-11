@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.1
+Name=Proton Mail Bridge
+GenericName=Proton Mail Bridge for Linux (aarch64)
+Comment=Encrypting IMAP/SMTP bridge for Proton Mail — Asahi / Apple silicon build
+Icon=protonmail-bridge
+Exec=protonmail-bridge
+Terminal=false
+Categories=Office;Email;Network
+StartupWMClass=Proton Mail Bridge
+Keywords=email;proton;imap;smtp;

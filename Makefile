@@ -1,0 +1,37 @@
+# Convenience targets for the Fedora Asahi / aarch64 Proton Mail Bridge port.
+.PHONY: deps deps-nogui fetch patch build build-nogui rpm clean help
+
+help:
+	@echo "Targets:"
+	@echo "  deps         Install GUI build + runtime deps (Fedora dnf)"
+	@echo "  deps-nogui   Install CLI-only build deps"
+	@echo "  fetch        Clone/update pinned upstream tag into ./upstream"
+	@echo "  patch        Apply patches/ onto ./upstream"
+	@echo "  build        Full GUI aarch64 build + dist tarball"
+	@echo "  build-nogui  CLI-only aarch64 build + dist tarball"
+	@echo "  rpm          Build RPM from dist tarball"
+	@echo "  clean        Remove upstream checkout, dist, and rpmbuild trees"
+
+deps:
+	./scripts/install-deps.sh build
+
+deps-nogui:
+	./scripts/install-deps.sh build-nogui
+
+fetch:
+	./scripts/fetch-upstream.sh
+
+patch: fetch
+	./scripts/apply-patches.sh
+
+build:
+	./scripts/build.sh
+
+build-nogui:
+	./scripts/build-nogui.sh
+
+rpm:
+	./scripts/package-rpm.sh
+
+clean:
+	rm -rf upstream dist rpmbuild

@@ -1,0 +1,17 @@
+[Unit]
+Description=Proton Mail Bridge (aarch64 / Asahi)
+Documentation=https://proton.me/support/bridge
+After=network-online.target graphical-session.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Keep Bridge running without a terminal UI after initial login via GUI or --cli.
+ExecStart=/usr/bin/protonmail-bridge --noninteractive
+Restart=on-failure
+RestartSec=5
+# Ensure secret-service helpers are visible when using gnome-keyring.
+Environment=PATH=/usr/bin:/usr/local/bin
+
+[Install]
+WantedBy=default.target

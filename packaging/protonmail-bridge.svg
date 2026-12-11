@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Proton Mail Bridge">
+  <rect width="128" height="128" rx="24" fill="#6D4AFF"/>
+  <path fill="#FFFFFF" d="M28 40h72v12H52v12h40v12H52v24H28V40z"/>
+  <circle cx="96" cy="88" r="14" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,3 @@
+#!/usr/bin/bash
+# Wrapper installed as /usr/bin/protonmail-bridge
+exec /usr/lib/protonmail/bridge/proton-bridge "$@"

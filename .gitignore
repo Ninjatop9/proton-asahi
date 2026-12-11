@@ -1,0 +1,20 @@
+# Upstream checkout (fetched by scripts/fetch-upstream.sh)
+/upstream/
+
+# Build outputs
+/dist/
+/build/
+*.rpm
+*.tar.gz
+*.tgz
+*.src.rpm
+
+# Local tooling / editor
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# RPM build tree
+/rpmbuild/
