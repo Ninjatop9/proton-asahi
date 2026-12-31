@@ -36,7 +36,7 @@ See [docs/PUBLISHING.md](docs/PUBLISHING.md).
 Prefer proving the CLI build first inside your aarch64 VM ([docs/TESTING.md](docs/TESTING.md)):
 
 ```bash
-git clone <this-repo> && cd <this-repo>
+git clone https://github.com/Ninjatop9/proton-asahi.git && cd proton-asahi
 uname -m                 # must be aarch64
 make deps-nogui && make build-nogui && make verify
 ```
